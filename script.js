@@ -1,107 +1,114 @@
-let totalIncome = 0;
-let inprent = 0; // rent/Mortgage
-let inputils = 0; // Utilities
-let inpgroceries = 0; // Groceries
-let inptransport = 0; // Transportation
-let inpentertainment = 0; // Entertainment
-let inpmisc = 0; // Miscellaneous
-let inpsavings = 0; // Monthly Savings Target
+let totalIncome = 0
+let inprent = 0
+let inputils = 0
+let inpgroceries = 0
+let inptransport = 0
+let inpentertainment = 0
+let inpmisc = 0
+let inpsavings = 0
 
 function addSalary() {
-    let salaryInput = document.getElementById('inpsalary');
-    let salary = Number(salaryInput.value);
-    if (salary > 0) {
-        totalIncome = salary;
-        updateSummary();
-        salaryInput.value = '';
+    let salary = Number(document.getElementById('inpsalary').value)
+
+    if (salary >= 0) {
+        totalIncome = salary
+        updateSummary()
     }
 }
 
 function addRent() {
-    let input = document.getElementById('inprent');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inprent = amount;
-        updateSummary();
-        input.value = '';
-        
-    }
+    inprent = Number(document.getElementById('inprent').value) || 0
+    updateSummary()
 }
 
 function addUtilities() {
-    let input = document.getElementById('inputils');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inputils = amount;
-        updateSummary();
-        input.value = '';
-    }
+    inputils = Number(document.getElementById('inputils').value) || 0
+    updateSummary()
 }
-function addGroceries() {
-    let input = document.getElementById('inpgroceries');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inpgroceries = amount;
-        updateSummary();
-        input.value = '';
 
-    }
+function addGroceries() {
+    inpgroceries = Number(document.getElementById('inpgroceries').value) || 0
+    updateSummary()
 }
 
 function addTransport() {
-    let input = document.getElementById('inptransport');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inptransport = amount;
-        updateSummary();
-        input.value = '';
-    }
+    inptransport = Number(document.getElementById('inptransport').value) || 0
+    updateSummary()
 }
 
 function addEntertainment() {
-    let input = document.getElementById('inpentertainment');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inpentertainment = amount;
-        updateSummary();
-        input.value = '';
-    }
+    inpentertainment = Number(document.getElementById('inpentertainment').value) || 0
+    updateSummary()
 }
 
 function addMisc() {
-    let input = document.getElementById('inpmisc');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inpmisc = amount;
-        updateSummary();
-        input.value = '';
-
-    }
+    inpmisc = Number(document.getElementById('inpmisc').value) || 0
+    updateSummary()
 }
 
 function addSavings() {
-    let input = document.getElementById('inpsavings');
-    let amount = Number(input.value);
-    if (amount > 0) {
-        inpsavings = amount;
-        updateSummary();
-        input.value = '';
-        
-    }
-}
-function updateSummary() {
-    let totalExpenses = calculateTotalExpenses();
-    let balance = totalIncome - totalExpenses;
-    document.getElementById('summary-income').textContent = "Total Income: $" + totalIncome;
-    document.getElementById('summary-expenses').textContent = "Total Expenses: $" + totalExpenses;
-    document.getElementById('summary-balance').textContent = "Balance: $" + balance;
+    inpsavings = Number(document.getElementById('inpsavings').value) || 0
+    updateSummary()
 }
 
 function calculateHousingExpenses() {
-    return inprent + inputils;
+    return inprent + inputils
 }
+
+function calculateLivingExpenses() {
+    return inpgroceries + inptransport
+}
+
+function calculateOtherExpenses() {
+    return inpentertainment + inpmisc
+}
+
 function calculateTotalExpenses() {
-    return calculateHousingExpenses() +
-        calculateLivingExpenses() +
-        calculateOtherExpenses();
+    return calculateHousingExpenses()
+        + calculateLivingExpenses()
+        + calculateOtherExpenses()
+}
+
+function updateSummary() {
+
+    let housing = calculateHousingExpenses()
+    let living = calculateLivingExpenses()
+    let other = calculateOtherExpenses()
+
+    let totalExpenses = calculateTotalExpenses()
+
+    let balance = totalIncome - totalExpenses
+
+    document.getElementById('summary-income').textContent =
+        "Total Income: $" + totalIncome
+
+    document.getElementById('summary-house').textContent =
+        "Housing Expenses: $" + housing
+
+    document.getElementById('summary-living').textContent =
+        "Daily Living Expenses: $" + living
+
+    document.getElementById('summary-other').textContent =
+        "Other Expenses: $" + other
+
+    document.getElementById('summary-expenses').textContent =
+        "Total Monthly Expenses: $" + totalExpenses
+
+    document.getElementById('summary-balance').textContent =
+        "Remaining Budget: $" + balance
+
+    document.getElementById('summary-savings-goal').textContent =
+        "Monthly Savings Goal: $" + inpsavings
+
+    document.getElementById('summary-actual-savings').textContent =
+        "Actual Savings: $" + balance
+
+    document.getElementById('yearly-income').textContent =
+        "Yearly Income: $" + (totalIncome * 12)
+
+    document.getElementById('yearly-expenses').textContent =
+        "Yearly Expenses: $" + (totalExpenses * 12)
+
+    document.getElementById('yearly-savings').textContent =
+        "Potential Yearly Savings: $" + (balance * 12)
 }

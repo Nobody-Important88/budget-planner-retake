@@ -4,94 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Budget Calculator</title>
-    <link rel="stylesheet" href="calc.css">
-    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main>
-        
-        <h2>Monthly Budget Planner</h2>
+<main>
+    <h2>Monthly Budget Planner</h2>
+    
+    <section class="idss">
+        <h3>Monthly Income</h3>
+        <div class="stuf" style="background-color: lightgray;">
+            <input type="number" id="inpsalary" placeholder="Enter Salary">
+            <button onclick="addSalary()">Add Salary</button>
+        </div>
+    </section>
 
-        
-        <section class="idss">
-            
-            <label for=""><h3>Monthly Income</h3></label>
-            <br>
-            <div class="stuf" style="background-color: lightgray;">
-            <input type="number" id="inpsalary" placeholder="Enter Salary" >
-            <button onclick="addSalary()" >Add Salary</button>
-            </div>
-
-        </section>
-        
-        <section id="middlestuf">
-
-            <h3>Monthly Expenses</h3>
+    <section id="middlestuf">
+        <h3>Monthly Expenses</h3>
         <div class="idk">
-            <label for=""><h3>Housing</h3></label>
-            <br>
+            <h3>Housing</h3>
             <div class="stuf">
-            <input type="number" id="inprent" placeholder="rent/Mortgage">
-            <button onclick="addRent()" >Add Rent</button>
-            <input type="number" id="inputils" placeholder="Utilities">
-            <button onclick="addUtilities()" >Add Utilities</button>
-
+                <input type="number" id="inprent" placeholder="Rent/Mortgage">
+                <button onclick="addRent()">Add Rent</button>
+                <input type="number" id="inputils" placeholder="Utilities">
+                <button onclick="addUtilities()">Add Utilities</button>
             </div>
-            
         </div>
         <div class="idk">
-            <label for=""><h3>Daily Living</h3></label>
-            <br>
+
+            <h3>Daily Living</h3>
             <div class="stuf">
-            <input type="number" id="inpgroceries" placeholder="Groceries">
-            <button onclick="addGroceries()" >Add Groceries</button>
-
-            <input type="number" id="inptransport" placeholder="Transportation">
-            <button onclick="addTransport()" >Add Transportation</button>
-
+                <input type="number" id="inpgroceries" placeholder="Groceries">
+                <button onclick="addGroceries()">Add Groceries</button>
+                <input type="number" id="inptransport" placeholder="Transportation">
+                <button onclick="addTransport()">Add Transportation</button>
             </div>
-            
         </div>
+
         <div class="idk">
-            <label for=""><h3>Other Expenses</h3></label>
-            <br>
+            <h3>Other Expenses</h3>
             <div class="stuf">
-            <input type="number" id="inpentertainment" placeholder="Entertainment">
-            <button onclick="addEntertainment()" >Add Entertainment</button>
-            <input type="number" id="inpmisc" placeholder="Miscellaneous">
-            <button onclick="addMisc()" >Add Misc</button>
-
+                <input type="number" id="inpentertainment" placeholder="Entertainment">
+                <button onclick="addEntertainment()">Add Entertainment</button>
+                <input type="number" id="inpmisc" placeholder="Miscellaneous">
+                <button onclick="addMisc()">Add Misc</button>
             </div>
-            
         </div>
-        </div>
+    </section>
 
-        </section>
-        <section class="blues">
-
-            <label for=""><h3>Monthly Income</h3></label>
-            <br>
-            <div class="stuf" style="background-color: lightblue;">
+    <section class="blues">
+        <h3>Monthly Savings Goal</h3>
+        <div class="stuf" style="background-color: lightblue;">
             <input type="number" id="inpsavings" placeholder="Monthly Savings Target">
             <button onclick="addSavings()">Set Savings Goal</button>
+        </div>
+        <p id="summary-savings-goal">Monthly Savings Goal: $0</p>
+        <p id="summary-actual-savings">Actual Savings: $0</p>
+    </section>
 
-            </div>
-            <p>Monthly Savings Goal: $</p>
-            <p>Actual Savings Goal: $</p>
-        </section
-        >
-        <section><h3>Monthly Summary</h3>
-            <p id="summary-income">Total Income: $0</p>
-            <p>House Expenses: $</p>
-            <p>Daily Living Expenses: $</p>
-            <p>other Expenses: $</p>
-            <p>Total Monthly Expenses: $</p>
-            <p>Remain Budget: $</p>
-        </section>
-        <section class="greens"><h3>Yearly Projections</h3>
-            <p>Yearly Income: $</p>
-            <p>Yearly Expenses: $</p>
-            <p>Potential Yearly Savings: $</p></section>
-    </main>
+    <section>
+        <h3>Monthly Summary</h3>
+        <p id="summary-income">Total Income: $0</p>
+        <p id="summary-house">Housing Expenses: $0</p>
+        <p id="summary-living">Daily Living Expenses: $0</p>
+        <p id="summary-other">Other Expenses: $0</p>
+        <p id="summary-expenses">Total Monthly Expenses: $0</p>
+        <p id="summary-balance">Remaining Budget: $0</p>
+    </section>
+
+    <section class="greens">
+        <h3>Yearly Projections</h3>
+        <p id="yearly-income">Yearly Income: $0</p>
+        <p id="yearly-expenses">Yearly Expenses: $0</p>
+        <p id="yearly-savings">Potential Yearly Savings: $0</p>
+    </section>
+
+</main>
 </body>
 </html>
